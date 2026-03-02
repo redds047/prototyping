@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invisible Press — Childhood on the Frontline</title>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=IM+Fell+English:ital@0;1&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f0ebe0;
+    --aged:  #e8e0ce;
+    --ink:   #1a1714;
+    --faded: #3d3830;
+    --rule:  #b0a890;
+    --red:   #8b2020;
+    --blue:  #1a2d4a;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    background: #2a2520;
+    font-family: 'Courier Prime', monospace;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+    gap: 0;
+  }
+
+  body::before {
+    content:'';
+    position:fixed; inset:0;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events:none; z-index:9999; opacity:0.4;
+  }
+
+  .page-label {
+    color:#7a6e60; font-family:'Courier Prime',monospace;
+    font-size:10px; letter-spacing:0.25em; text-transform:uppercase;
+    margin-bottom:8px; margin-top:40px;
+  }
+
+  /* ── ALL PAGES: fixed 920 × 680 ── */
+  .page {
+    width:680px; height:920px;
+    background:var(--cream);
+    position:relative; overflow:hidden; flex-shrink:0;
+    display:flex; flex-direction:column;
+    box-shadow:0 8px 40px rgba(0,0,0,0.5), inset 0 0 80px rgba(180,160,120,0.15);
+  }
+
+  .page::after {
+    content:''; position:absolute; inset:0; pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.08'/%3E%3C/svg%3E");
+    mix-blend-mode:multiply; opacity:0.6;
+  }
+
+  /* ── MASTER HEADER ── */
+  .mh {
+    display:flex; justify-content:space-between; align-items:flex-start;
+    padding:20px 40px 13px; border-bottom:1px solid var(--rule); flex-shrink:0;
+  }
+  .mh .doc-id {
+    font-family:'Courier Prime',monospace; font-size:8px;
+    letter-spacing:0.3em; color:var(--faded); text-transform:uppercase;
+    line-height:1.8; opacity:0.65;
+  }
+  .mh .stamp {
+    font-family:'Courier Prime',monospace; font-size:8.5px;
+    letter-spacing:0.2em; color:var(--blue); text-transform:uppercase;
+    border:1.5px solid var(--blue); padding:2px 8px; opacity:0.5; align-self:center;
+  }
+  .mh .stamp.red { color:var(--red); border-color:var(--red); }
+
+  /* ── MASTER FOOTER ── */
+  .mf {
+    display:flex; justify-content:space-between; align-items:center;
+    padding:11px 40px 18px; border-top:1px solid var(--rule); flex-shrink:0;
+  }
+  .mf .folio { font-family:'Courier Prime',monospace; font-size:9px; letter-spacing:0.3em; color:var(--faded); text-transform:uppercase; }
+  .mf .rt    { font-family:'Special Elite',cursive; font-size:9px; letter-spacing:0.15em; color:var(--faded); text-transform:uppercase; }
+
+  /* ── BODY FULL (single column) ── */
+  .body-full {
+    flex:1; padding:32px 52px 24px; display:flex; flex-direction:column; overflow:hidden;
+  }
+
+  /* ── BODY TWO-COL ── */
+  .body-two {
+    flex:1; display:grid; grid-template-columns:1fr 1px 1fr; overflow:hidden;
+  }
+  .col { padding:28px 32px; display:flex; flex-direction:column; overflow:hidden; }
+  .col:first-child { padding-left:40px; }
+  .col:last-child  { padding-right:40px; }
+  .col-rule { background:var(--rule); }
+  .col-label {
+    font-family:'Courier Prime',monospace; font-size:7.5px;
+    letter-spacing:0.5em; text-transform:uppercase; color:var(--rule);
+    border-bottom:1px solid var(--rule); padding-bottom:7px; margin-bottom:20px; flex-shrink:0;
+  }
+
+  /* ── TYPOGRAPHY ── */
+  .q {
+    font-family:'Courier Prime',monospace; font-size:8px; font-weight:700;
+    letter-spacing:0.35em; text-transform:uppercase; color:var(--faded);
+    opacity:0.65; margin-top:22px; margin-bottom:10px; flex-shrink:0;
+  }
+  .q:first-child, .col-label + .q { margin-top:0; }
+
+  .a {
+    font-family:'IM Fell English',serif; font-size:13.5px;
+    line-height:1.85; color:var(--ink); margin-bottom:7px;
+  }
+  .a+.a { text-indent:1.4em; }
+  .q+.a  { text-indent:0; }
+
+  .sd {
+    font-family:'Courier Prime',monospace; font-size:8.5px;
+    color:rgba(26,23,20,0.3); font-style:italic;
+    margin:5px 0 10px; letter-spacing:0.03em; flex-shrink:0;
+  }
+
+  .pull {
+    font-family:'IM Fell English',serif; font-style:italic;
+    font-size:17px; line-height:1.5; color:var(--ink);
+    border-top:1.5px solid var(--ink); border-bottom:0.75px solid var(--rule);
+    padding:14px 0 12px; margin:20px 0; flex-shrink:0;
+  }
+
+  .annotation {
+    font-family:'Special Elite',cursive; font-size:9.5px;
+    color:rgba(26,23,20,0.28); line-height:1.7; flex-shrink:0;
+  }
+
+  .sep { font-family:'Courier Prime',monospace; font-size:9px; letter-spacing:0.5em; color:var(--rule); text-align:center; margin:14px 0; flex-shrink:0; }
+
+  .redacted { background:var(--ink); color:transparent; padding:0 3px; display:inline; user-select:none; }
+
+  /* ── SECTION DIVIDER (within body-full) ── */
+  .section-tag {
+    font-family:'Courier Prime',monospace; font-size:7.5px;
+    letter-spacing:0.55em; text-transform:uppercase; color:var(--rule);
+    border-bottom:1px solid var(--rule); padding-bottom:7px; margin-bottom:24px; flex-shrink:0;
+  }
+
+  /* ── PORTRAIT / IMAGE BLOCKS ── */
+  .portrait-tracing {
+    width:100%; background:
+      radial-gradient(ellipse 50% 65% at 50% 40%, rgba(26,23,20,0.13) 0%, transparent 70%),
+      radial-gradient(ellipse 22% 30% at 50% 28%, rgba(26,23,20,0.08) 0%, transparent 60%),
+      repeating-linear-gradient(180deg, transparent, transparent 3px, rgba(26,23,20,0.018) 3px, rgba(26,23,20,0.018) 4px);
+    border:1px solid rgba(26,23,20,0.11); position:relative; overflow:hidden; flex-shrink:0;
+  }
+  .portrait-tracing::after {
+    content:attr(data-label); font-family:'Courier Prime',monospace;
+    font-size:7px; letter-spacing:0.3em; text-transform:uppercase;
+    color:rgba(26,23,20,0.2); position:absolute; bottom:8px; left:12px;
+  }
+
+  .image-full {
+    width:100%; background:
+      linear-gradient(135deg, rgba(26,23,20,0.1) 0%, rgba(26,23,20,0.03) 100%),
+      repeating-linear-gradient(170deg, transparent, transparent 10px, rgba(26,23,20,0.025) 10px, rgba(26,23,20,0.025) 11px);
+    border:1px solid rgba(26,23,20,0.12); position:relative; overflow:hidden; flex-shrink:0;
+  }
+  .image-full::after {
+    content:attr(data-label); font-family:'Courier Prime',monospace;
+    font-size:7.5px; letter-spacing:0.3em; text-transform:uppercase;
+    color:rgba(26,23,20,0.22); position:absolute; bottom:10px; left:14px;
+  }
+
+  /* ── CHAPTER OPENER ── */
+  .page.chapter-opener { background:var(--aged); }
+  .chapter-opener .mh { background:transparent; border-color:rgba(26,23,20,0.18); }
+
+  .chapter-hero {
+    flex:1; position:relative; overflow:hidden;
+    display:flex; align-items:flex-end; padding:52px;
+  }
+
+  .portrait-ghost {
+    position:absolute; inset:0;
+    background:
+      radial-gradient(ellipse 55% 70% at 60% 40%, rgba(26,23,20,0.2) 0%, transparent 70%),
+      radial-gradient(ellipse 28% 36% at 60% 28%, rgba(26,23,20,0.12) 0%, transparent 60%),
+      linear-gradient(to bottom, var(--aged) 0%, rgba(232,224,206,0.15) 50%, var(--aged) 100%);
+  }
+  .portrait-ghost::after {
+    content:''; position:absolute; inset:0;
+    background:repeating-linear-gradient(180deg, transparent, transparent 3px, rgba(26,23,20,0.02) 3px, rgba(26,23,20,0.02) 4px);
+  }
+
+  .stamp-overlay {
+    position:absolute; top:52px; right:52px;
+    border:2px solid var(--blue); color:var(--blue);
+    font-family:'Special Elite',cursive; font-size:10px;
+    letter-spacing:0.35em; padding:5px 12px;
+    transform:rotate(3deg); opacity:0.45;
+  }
+
+  .chapter-text-block { position:relative; z-index:2; }
+  .chapter-number {
+    font-family:'Courier Prime',monospace; font-size:8.5px;
+    letter-spacing:0.5em; color:rgba(26,23,20,0.4);
+    text-transform:uppercase; margin-bottom:14px;
+  }
+  .chapter-text-block h3 {
+    font-family:'IM Fell English',serif; font-size:72px;
+    line-height:0.88; color:var(--ink); font-weight:normal;
+    letter-spacing:-0.02em; margin-bottom:22px;
+  }
+  .chapter-pull {
+    font-family:'IM Fell English',serif; font-style:italic;
+    font-size:13.5px; line-height:1.75; color:var(--faded);
+    max-width:300px; border-left:2px solid var(--faded);
+    padding-left:16px; opacity:0.7;
+  }
+  .chapter-footer-zone { padding:0 52px; border-top:1px solid var(--rule); flex-shrink:0; }
+  .chapter-footer-inner { display:flex; justify-content:space-between; align-items:center; padding:11px 0 18px; }
+
+  /* ── DARK PAGE (Identity chapter opener) ── */
+  .page.dark { background:var(--ink); }
+  .dark .mh { border-color:rgba(240,235,224,0.1); }
+  .dark .mh .doc-id { color:rgba(240,235,224,0.3); }
+  .dark .mh .stamp { color:rgba(240,235,224,0.3); border-color:rgba(240,235,224,0.3); }
+  .dark .mf { border-color:rgba(240,235,224,0.1); }
+  .dark .mf .folio, .dark .mf .rt { color:rgba(240,235,224,0.25); }
+
+  /* ── INTERLUDE (ruled aged) ── */
+  .page.interlude {
+    background:var(--aged);
+    background-image:repeating-linear-gradient(180deg, transparent, transparent 31px, rgba(26,23,20,0.065) 31px, rgba(26,23,20,0.065) 32px);
+  }
+  .interlude .mh { background:transparent; border-color:rgba(26,23,20,0.14); }
+  .interlude .mf { border-color:rgba(26,23,20,0.14); }
+
+  /* ── COVER ── */
+  .page.cover { background:var(--ink); }
+  .cover-texture {
+    position:absolute; inset:0;
+    background:repeating-linear-gradient(0deg, transparent, transparent 28px, rgba(255,255,255,0.015) 28px, rgba(255,255,255,0.015) 29px);
+  }
+  .cover-inner { position:relative; z-index:2; height:100%; display:flex; flex-direction:column; padding:48px 52px; }
+  .cover-rule { display:flex; gap:8px; margin-bottom:60px; }
+  .cover-rule span { display:block; height:2px; background:rgba(240,235,224,0.2); }
+  .cover-rule span:first-child { flex:1; }
+  .cover-rule span:last-child  { width:40px; }
+
+  /* ── TITLE PAGE ── */
+  .title-body { flex:1; display:flex; flex-direction:column; justify-content:center; padding:40px 64px; position:relative; }
+  .title-watermark {
+    position:absolute; font-family:'Special Elite',cursive; font-size:120px;
+    color:rgba(26,23,20,0.04); letter-spacing:-0.05em; transform:rotate(-15deg);
+    top:50%; left:50%; translate:-50% -50%; white-space:nowrap; pointer-events:none;
+  }
+  .title-rule { width:100%; height:1px; background:var(--ink); margin:24px 0; position:relative; }
+  .title-rule::after {
+    content:'◆'; position:absolute; left:50%; top:50%; translate:-50% -50%;
+    background:var(--cream); padding:0 8px; font-size:10px; color:var(--faded);
+  }
+
+  /* ── LOSS CHAPTER (centred big word) ── */
+  .loss-center { flex:1; display:flex; flex-direction:column; justify-content:center; align-items:center; padding:20px 52px; position:relative; }
+  .loss-word {
+    font-family:'IM Fell English',serif; font-size:130px; line-height:1; color:var(--ink);
+    font-weight:normal; text-align:center; letter-spacing:-0.04em; position:relative; z-index:2;
+  }
+  .loss-bg {
+    position:absolute; font-family:'IM Fell English',serif; font-size:210px;
+    color:rgba(26,23,20,0.05); top:50%; left:50%; translate:-50% -50%;
+    white-space:nowrap; pointer-events:none; letter-spacing:-0.05em;
+  }
+  .loss-rule { width:80px; height:1px; background:var(--faded); margin:24px auto 20px; }
+  .loss-poem {
+    font-family:'Special Elite',cursive; font-size:12px; line-height:2.5;
+    color:var(--faded); opacity:0.7; text-align:center; position:relative; z-index:2;
+  }
+
+  /* ── IDENTITY grid cells ── */
+  .id-grid { flex:1; display:grid; grid-template-columns:1fr 1fr 1fr; grid-template-rows:1fr 1fr; gap:1px; background:rgba(240,235,224,0.08); }
+  .id-cell {
+    background:var(--ink); display:flex; flex-direction:column;
+    justify-content:flex-end; align-items:flex-start; padding:24px;
+    position:relative; overflow:hidden;
+  }
+  .id-cell::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse 70% 80% at 45% 40%, rgba(200,190,170,0.07) 0%, transparent 70%); }
+  .id-cell.main { grid-column:1/3; grid-row:1/3; padding:40px; justify-content:flex-end; }
+  .id-cell .cell-label { font-family:'Courier Prime',monospace; font-size:7.5px; letter-spacing:0.4em; color:rgba(240,235,224,0.25); text-transform:uppercase; margin-bottom:8px; position:relative; z-index:2; }
+  .id-cell .cell-name  { font-family:'Special Elite',cursive; font-size:13px; color:rgba(240,235,224,0.55); position:relative; z-index:2; }
+  .id-cell.main h3 { font-family:'IM Fell English',serif; font-size:72px; line-height:0.9; color:var(--cream); font-weight:normal; position:relative; z-index:2; margin-bottom:12px; }
+  .id-cell.main .main-pull { font-family:'Courier Prime',monospace; font-size:10px; line-height:2; color:rgba(240,235,224,0.4); letter-spacing:0.15em; position:relative; z-index:2; max-width:300px; }
+</style>
+</head>
+<body>
+
+<!-- ══ PAGE 1: COVER ══ -->
+<div class="page-label">Page 1 — Cover</div>
+<div class="page cover">
+  <div class="cover-texture"></div>
+  <div class="cover-inner">
+    <div class="cover-rule"><span></span><span></span></div>
+    <div style="font-family:'Courier Prime',monospace;font-size:9px;letter-spacing:0.5em;color:rgba(240,235,224,0.4);text-transform:uppercase;margin-bottom:20px;">Invisible Press &nbsp;/&nbsp; Core 2 Typography &nbsp;/&nbsp; Project 01</div>
+    <h1 style="font-family:'IM Fell English',serif;font-size:62px;line-height:1;color:var(--cream);font-weight:normal;letter-spacing:-0.02em;margin-bottom:8px;max-width:440px;">Childhood<br>on the<br>Frontline</h1>
+    <div style="font-family:'Courier Prime',monospace;font-size:11px;color:rgba(240,235,224,0.45);letter-spacing:0.3em;text-transform:uppercase;margin-bottom:80px;">An Oral History</div>
+    <div style="display:inline-block;border:2.5px solid var(--red);color:var(--red);font-family:'Special Elite',cursive;font-size:18px;letter-spacing:0.4em;padding:6px 16px;transform:rotate(-4deg);opacity:0.65;width:fit-content;margin-bottom:60px;">CLASSIFIED</div>
+    <div style="font-family:'IM Fell English',serif;font-style:italic;font-size:15px;line-height:1.8;color:rgba(240,235,224,0.5);max-width:340px;margin-top:auto;border-left:1px solid rgba(240,235,224,0.2);padding-left:20px;">
+      "You make friends, then leave.<br>Like pieces of me, left behind.<br>I just wanted one place<br>to call home."
+    </div>
+    <div style="margin-top:32px;font-family:'Courier Prime',monospace;font-size:8px;letter-spacing:0.35em;color:rgba(240,235,224,0.25);text-transform:uppercase;line-height:2.2;">
+      Spriha Reddy &nbsp;&nbsp;—&nbsp;&nbsp; Invisible Press<br>Project 01 &nbsp;&nbsp;/&nbsp;&nbsp; Printed Interview &nbsp;&nbsp;/&nbsp;&nbsp; 2025
+    </div>
+  </div>
+</div>
+
+<!-- ══ PAGE 2: TITLE PAGE ══ -->
+<div class="page-label">Page 2 — Title</div>
+<div class="page">
+  <div class="mh">
+    <div class="doc-id">Invisible Press<br>Project 01 &nbsp;—&nbsp; Printed Interview<br>Spriha Reddy</div>
+    <div class="stamp">Unclassified</div>
+  </div>
+  <div class="title-body">
+    <div class="title-watermark">Memory</div>
+    <div style="font-family:'Courier Prime',monospace;font-size:8.5px;letter-spacing:0.5em;color:var(--rule);text-transform:uppercase;margin-bottom:40px;">Document 01 &nbsp;/&nbsp; Introduction</div>
+    <h2 style="font-family:'IM Fell English',serif;font-size:52px;line-height:1.05;color:var(--ink);font-weight:normal;margin-bottom:4px;">Childhood<br>on the<br>Frontline</h2>
+    <div class="title-rule"></div>
+    <div style="font-family:'Courier Prime',monospace;font-size:11px;line-height:2;color:var(--faded);max-width:380px;margin-bottom:40px;">
+      This interview explores the unheard voices of children who grew up in military base camps. From a very early age, they were forced to process grief, displacement, and loss — before the world gave them language for it.
+    </div>
+    <div style="display:flex;gap:40px;margin-top:8px;">
+      <div style="font-family:'Courier Prime',monospace;font-size:9px;letter-spacing:0.2em;color:var(--faded);text-transform:uppercase;line-height:2;">
+        <strong style="display:block;color:var(--ink);font-size:10px;letter-spacing:0.15em;border-bottom:1px solid var(--rule);padding-bottom:4px;margin-bottom:6px;">Subject 01</strong>
+        Father<br>Grew up moving between<br>military bases.<br>5 relocations before age 12.
+      </div>
+      <div style="font-family:'Courier Prime',monospace;font-size:9px;letter-spacing:0.2em;color:var(--faded);text-transform:uppercase;line-height:2;">
+        <strong style="display:block;color:var(--ink);font-size:10px;letter-spacing:0.15em;border-bottom:1px solid var(--rule);padding-bottom:4px;margin-bottom:6px;">Subject 02</strong>
+        Roommate<br>Grandfather worked on<br>the production side<br>of the military.
+      </div>
+    </div>
+  </div>
+  <div class="mf">
+    <div class="folio">01</div>
+    <div class="rt">Invisible Press &nbsp;—&nbsp; Childhood on the Frontline</div>
+    <div class="folio">2025</div>
+  </div>
+</div>
+
+<!-- ══ PAGE 3: CHAPTER I OPENER — DISPLACEMENT ══ -->
+<div class="page-label">Page 3 — Chapter I Opener</div>
+<div class="page chapter-opener">
+  <div class="mh">
+    <div class="doc-id">Chapter I &nbsp;—&nbsp; Displacement<br>Interview: Subject 01 &nbsp;/&nbsp; Father</div>
+    <div class="stamp">For Internal Use</div>
+  </div>
+  <div class="chapter-hero">
+    <div class="portrait-ghost"></div>
+    <div class="stamp-overlay">Displaced</div>
+    <div class="chapter-text-block">
+      <div class="chapter-number">Chapter I &nbsp;/&nbsp; 01</div>
+      <h3>Dis-<br>place-<br>ment</h3>
+      <div class="chapter-pull">"Why three years?" was always the question — never the answer. A new school, a new house. Never a new home.</div>
+    </div>
+  </div>
+  <div class="chapter-footer-zone">
+    <div class="chapter-footer-inner">
+      <span style="font-family:'Courier Prime',monospace;font-size:9px;letter-spacing:0.3em;color:var(--faded);text-transform:uppercase;">02</span>
+      <span style="font-family:'Special Elite',cursive;font-size:9px;letter-spacing:0.15em;color:var(--faded);text-transform:uppercase;">Invisible Press &nbsp;—&nbsp; Childhood on the Frontline</span>
+      <span style="font-family:'Courier Prime',monospace;font-size:9px;letter-spacing:0.3em;color:var(--faded);text-transform:uppercase;">I</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PAGE 4: INTERVIEW SPREAD (two-col with portrait) ══ -->
+<div class="page-label">Page 4 — Interview Spread</div>
+<div class="page">
+  <div class="mh">
+    <div class="doc-id">Subject 01 &nbsp;—&nbsp; Interview Transcript<br>Recorded: Spring 2025</div>
+    <div class="stamp">Personal Record</div>
+  </div>
+  <div class="body-two">
+    <div class="col">
+      <div class="col-label">Subject 01 — Father</div>
+      <div class="portrait-tracing" style="height:230px;margin-bottom:20px;" data-label="Subject 01 / Undated"></div>
+      <div class="annotation" style="transform:rotate(-1.2deg);margin-bottom:18px;">"He paused here for a long time.<br>Looking somewhere past me."</div>
+      <div class="q">Q — What do you remember most?</div>
+      <p class="a">Cardboard boxes. The smell of them. We owned more tape than toys. Every summer was a new city, a new set of faces to memorise before forgetting them.</p>
+      <div class="sd">— pauses — looks at his hands —</div>
+    </div>
+    <div class="col-rule"></div>
+    <div class="col">
+      <div class="col-label">Continued — Transcript</div>
+      <div class="q">Q — Did you understand what your father did?</div>
+      <p class="a">Not really. He wore a uniform. He left before I woke up and came back after I was in bed. He was a fact of the house — like the kitchen table.</p>
+      <div class="q">Q — What was hardest?</div>
+      <p class="a">Making a best friend and then moving. You don't get closure at that age. You just vanish from each other's lives.</p>
+      <div class="sd">— smiles, quietly —</div>
+      <p class="a">I still think about a kid named Marcus. Third grade. We shared a lunch table for six months.</p>
+      <div class="pull">"I don't think I ever really unpacked — not my bags, not myself."</div>
+      <div class="q">Q — What do you wish people understood?</div>
+      <p class="a">That pride and grief can live in the same house. We were proud. And we were always a little bit lonely.</p>
+      <div class="annotation" style="text-align:right;transform:rotate(1deg);margin-top:auto;">Continued overleaf →</div>
+    </div>
+  </div>
+  <div class="mf">
+    <div class="folio">03</div>
+    <div class="rt">Invisible Press &nbsp;—&nbsp; Childhood on the Frontline</div>
+    <div class="folio">I</div>
+  </div>
+</div>
+
+<!-- ══ PAGE 5: SINGLE COL — full interview prose ══ -->
+<div class="page-label">Page 5 — Interview Prose</div>
+<div class="page">
+  <div class="mh">
+    <div class="doc-id">Subject 01 &nbsp;/&nbsp; Father<br>Chapter I &nbsp;—&nbsp; Displacement</div>
+    <div class="stamp">Personal Record</div>
+  </div>
+  <div class="body-full">
+    <div class="section-tag">Subject 01 &nbsp;/&nbsp; Continued</div>
+    <div class="q">Q — Where did you grow up?</div>
+    <p class="a">Everywhere, really. That's the most honest answer I have. I was born in Fort Bragg, North Carolina, but we left before I was old enough to remember the street. By the time I was twelve I had attended six different schools across four states.</p>
+    <p class="a">You develop a relationship with the idea of a place before you develop one with the place itself — you learn the grocery store layout, which kids to avoid, whether the neighbours wave back. And then you leave before any of it becomes a habit.</p>
+    <p class="a">My mother kept a map on the wall of every house we lived in. She'd draw a small star over each city in the same red pen. By the end it looked like something to be proud of. A proof of breadth, of experience. I'm not sure it was.</p>
+    <div class="pull">"I was almost forty before I stopped waiting for the next move."</div>
+    <div class="q">Q — What did home mean to you?</div>
+    <p class="a">For a long time, home meant wherever my mother was. That sounds sentimental but I mean it practically — she was the one constant element across all those different houses. She packed the same objects every time. The map, the red pen, a particular ceramic bowl she'd had since before I was born. Those objects created a continuity that the houses themselves couldn't.</p>
+    <p class="a">Later — much later, as an adult — home became about stillness. About being somewhere long enough for it to ask something of you. Long enough that you learn the neighbour's dog's name, that the dry cleaner recognises you. Those tiny claims a place makes on you — that's what home is.</p>
+    <div class="annotation" style="margin-top:auto;">Continued overleaf →</div>
+  </div>
+  <div class="mf">
+    <div class="folio">04</div>
+    <div class="rt">Invisible Press &nbsp;—&nbsp; Childhood on the Frontline</div>
+    <div class="folio">I</div>
+  </div>
+</div>
+
+<!-- ══ PAGE 6: TWO-COL — continued prose ══ -->
+<div class="page-label">Page 6 — Interview (Two-col)</div>
+<div class="page">
+  <div class="mh">
+    <div class="doc-id">Subject 01 &nbsp;/&nbsp; Father<br>Chapter I &nbsp;—&nbsp; Displacement</div>
+    <div class="stamp">Personal Record</div>
+  </div>
+  <div class="body-two">
+    <div class="col">
+      <div class="col-label">Subject 01 — Father</div>
+      <div class="q">Q — Did you ever resent your father?</div>
+      <p class="a">I asked myself that for years and couldn't get a clean answer. There was something — a kind of low-grade resistance, a wish things had been different — but I wouldn't call it resentment. He was doing what he believed was right.</p>
+      <p class="a">The more honest word is grief. I grieved the ordinary childhood I didn't have. The single school you attend from beginning to end. The friends you keep for decades. The town you know so well you give directions without thinking.</p>
+      <div class="pull" style="font-size:15px;">"The loss was structural, not personal."</div>
+      <div class="q">Q — Was there pride in it too?</div>
+      <p class="a">Yes. Genuinely. My father's work mattered. The structures he was part of are real and they cost real people real things. I was proud of him. I'm still proud of him.</p>
+    </div>
+    <div class="col-rule"></div>
+    <div class="col">
+      <div class="col-label">Continued</div>
+      <p class="a">Pride and grief are not mutually exclusive. That's perhaps the most important thing I've come to understand. You can be proud of your family and still wish his work had been less demanding. Both things are true at once. Neither cancels the other out.</p>
+      <div class="q">Q — What did you understand about sacrifice as a child?</div>
+      <p class="a">I understood it as an abstraction before I understood it as a feeling. We said the word often. Sacrifice. Service. Duty. Words with capital letters in our household — words that explained why we moved, why my father left, why certain conversations never happened at the dinner table.</p>
+      <p class="a">But the children sacrifice too. Not in the same way — not in any way that earns recognition. But we give things up all the same: roots, continuity, ordinary friendships that last more than a year. Nobody asks us. It's simply the shape of the life you're born into. And because it was never framed as a sacrifice, you don't have permission to mourn it.</p>
+      <div class="annotation" style="margin-top:auto;text-align:right;transform:rotate(0.6deg);">Continued overleaf →</div>
+    </div>
+  </div>
+  <div class="mf">
+    <div class="folio">05</div>
+    <div class="rt">Invisible Press &nbsp;—&nbsp; Childhood on the Frontline</div>
+    <div class="folio">I</div>
+  </div>
+</div>
+
+<!-- ══ PAGE 7: SINGLE COL — closing Subject 01 ══ -->
+<div class="page-label">Page 7 — Subject 01 Closing</div>
+<div class="page">
+  <div class="mh">
+    <div class="doc-id">Subject 01 &nbsp;/&nbsp; Father<br>Chapter I &nbsp;—&nbsp; Closing Statement</div>
+    <div class="stamp">Personal Record</div>
+  </div>
+  <div class="body-full">
+    <div class="q">Q — Are there objects you kept from those years?</div>
+    <p class="a">A few. My mother's red pen — not the actual pen, it ran out long ago, but one like it. A book of maps I bought myself at eleven, at a gas station in South Carolina. Dog tags that belonged to my father, which he gave me when I was sixteen, which I'm not sure I was supposed to have.</p>
+    <p class="a">And the knowledge — which is not an object but functions like one — of how to be a stranger in a place without letting it show.</p>
+    <div class="annotation" style="transform:rotate(-0.8deg);margin:18px 0;">"This is the house in Virginia. We were there for fourteen months.<br>I still think of it as the real one — I don't know why."</div>
+    <div class="q">Q — If you could say something to your childhood self, what would it be?</div>
+    <p class="a">The friends you're leaving are real. What you feel when you leave them is real. You're allowed to say so. You don't have to be fine. Being adaptable is not the same as being okay, and nobody will punish you for knowing the difference.</p>
+    <p class="a">And: the map is full of stars, but the stars are not achievements. They're places where something of you was left behind. That's not the same as being rich in experience. It's worth understanding that distinction early, rather than spending your forties working it out.</p>
+    <div class="pull">"The map is full of stars. The stars are not achievements."</div>
+    <div class="q">Q — Is there anything else before we close?</div>
+    <p class="a">Just that I love my father. That's what I want to sit at the centre of all of this — not the criticism, not the grief, but the love. He gave us the best version of himself the life allowed. The loss was structural, not personal. The thing that was missing wasn't love — there was always love. It was continuity. Ordinary, unglamorous, rooted continuity. And that's a harder absence to grieve because it doesn't come with a name.</p>
+    <div class="sd">— End of interview, Subject 01. Recording stopped at 2:47pm. —</div>
+    <div class="sep">— — —</div>
+  </div>
+  <div class="mf">
+    <div class="folio">06</div>
+    <div class="rt">Invisible Press &nbsp;—&nbsp; Childhood on the Frontline</div>
+    <div class="folio">I</div>
+  </div>
+</div>
+
+<!-- ══ PAGE 8: INTERLUDE ══ -->
+<div class="page-label">Page 8 — Interlude</div>
+<div class="page interlude">
+  <div class="mh" style="border-color:rgba(26,23,20,0.14);">
+    <div class="doc-id" style="opacity:0.38;">Interlude &nbsp;/&nbsp; Chapter I<br>Subject 01 &nbsp;—&nbsp; Personal Fragment</div>
+    <div class="stamp" style="opacity:0.25;border-color:var(--faded);color:var(--faded);">Fragment</div>
+  </div>
+  <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:28px 80px;">
+    <div style="max-width:400px;">
+      <div style="font-family:'Courier Prime',monospace;font-size:7.5px;letter-spacing:0.45em;text-transform:uppercase;color:rgba(26,23,20,0.28);margin-bottom:44px;text-align:center;">Written fragment — source: subject 01 — undated</div>
+      <p style="font-family:'Special Elite',cursive;font-size:14px;line-height:3.3;color:var(--faded);opacity:0.68;transform:rotate(-0.5deg);">
+        I hated saying goodbye.<br>
+        "Why three years?" was always a question.<br>
+        Next place. Then new school.<br>
+        You make friends, then — sometimes.<br>
+        Like pieces of me, left behind.<br>
+        Like ghosts in every place I <span class="redacted">called</span> home.<br>
+        I just wanted one place<br>
+        to call <span class="redacted">home</span>.<br>
+        One best friend I didn't have to <span class="redacted">forget</span>.<br>
+        It's hard.
+      </p>
+      <div style="margin-top:48px;text-align:right;font-family:'Courier Prime',monospace;font-size:7.5px;letter-spacing:0.3em;color:rgba(26,23,20,0.2);text-transform:uppercase;">— end of fragment —</div>
+    </div>
+  </div>
+  <div class="mf" style="border-color:rgba(26,23,20,0.14);">
+    <div class="folio" style="opacity:0.38;">07</div>
+    <div class="rt" style="opacity:0.32;">Invisible Press &nbsp;—&nbsp; Childhood on the Frontline</div>
+    <div class="folio" style="opacity:0.38;">I</div>
+  </div>
+</div>
+
+<!-- ══ PAGE 9: CHAPTER II OPENER — LOSS ══ -->
+<div class="page-label">Page 9 — Chapter II Opener: Loss</div>
+<div class="page" style="background:var(--cream);">
+  <div class="mh">
+    <div class="doc-id">Chapter II &nbsp;—&nbsp; Loss<br>Interview: Subjects 01 + 02</div>
+    <div class="stamp red">Sensitive</div>
+  </div>
+  <div style="padding:32px 52px 0;display:flex;justify-content:space-between;align-items:flex-start;flex-shrink:0;">
+    <div style="font-family:'Courier Prime',monospace;font-size:8.5px;letter-spacing:0.5em;text-transform:uppercase;color:var(--rule);">Chapter II &nbsp;/&nbsp; 02</div>
+    <div style="border:2px solid var(--red);color:var(--red);font-family:'Special Elite',cursive;font-size:9px;letter-spacing:0.3em;padding:4px 10px;transform:rotate(2deg);opacity:0.6;">Redacted Memory</div>
+  </div>
+  <div class="loss-center">
+    <div class="loss-bg">Loss</div>
+    <div class="loss-word">Loss</div>
+    <div style="position:relative;z-index:2;text-align:center;">
+      <div class="loss-rule"></div>
+      <div class="loss-poem">
+        I hated saying goodbye.<br>
+        "Why three years?" was always a <span class="redacted">question</span>.<br>
+        You make friends, then —<br>
+        sometimes <span class="redacted">they</span> leave.<br>
+        Like <span class="redacted">pieces</span> in me, left behind.<br>
+        I just wanted one place<br>
+        to call <span class="redacted">home</span>.
+      </div>
+    </div>
+  </div>
+  <div style="padding:0 52px;border-top:1px solid var(--rule);flex-shrink:0;">
+    <div class="chapter-footer-inner">
+      <span style="font-family:'Courier Prime',monospace;font-size:9px;letter-spacing:0.3em;color:var(--faded);text-transform:uppercase;">08</span>
+      <span style="font-family:'Special Elite',cursive;font-size:9px;letter-spacing:0.15em;color:var(--faded);text-transform:uppercase;">Invisible Press &nbsp;—&nbsp; Childhood on the Frontline</span>
+      <span style="font-family:'Courier Prime',monospace;font-size:9px;letter-spacing:0.3em;color:var(--faded);text-transform:uppercase;">II</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PAGE 10: LOSS — Subject 01 interview, single col ══ -->
+<div class="page-label">Page 10 — Loss Interview</div>
+<div class="page">
+  <div class="mh">
+    <div class="doc-id">Subject 01 &nbsp;/&nbsp; Father<br>Chapter II &nbsp;—&nbsp; Loss</div>
+    <div class="stamp">Personal Record</div>
+  </div>
+  <div class="body-full">
+    <div class="section-tag">Chapter II &nbsp;/&nbsp; Loss &nbsp;/&nbsp; Subject 01</div>
+    <div class="q">Q — Can you talk about loss? What did that word mean to you growing up?</div>
+    <p class="a">It's a complicated word in a military family. Loss had a specific, official meaning — death, injury, deployment. Those were the losses you talked about. The ones that came with ceremonies and flags and telephone calls in the night. We were trained, in a way, to understand that kind of loss. My father talked about it in terms of sacrifice.</p>
+    <p class="a">But there was another kind of loss that nobody named. The slow kind. The loss of continuity. Of a street you knew, a classroom you'd memorised, a teacher who had started to understand how you thought. Every time we moved, those things were simply gone. No ceremony. No flag. Just — gone.</p>
+    <div class="sd">— Long pause. He looks at the window. Traffic passes outside. —</div>
+    <p class="a">There was a boy in third grade. Marcus. We sat next to each other every day for six months. He had a habit of folding his paper into a tiny square before the teacher could collect it, and the teacher never caught on. He made me laugh every single day. And then we moved to Georgia and I never saw him again. I still think about him sometimes. Not with grief exactly — it's more like a door that's been closed for so long you've forgotten what was on the other side, but you remember it was something good.</p>
+    <div class="pull">"Pride and grief can live in the same house. We were proud. And always a little bit lonely."</div>
+    <div class="q">Q — How did your father talk about his work?</div>
+    <p class="a">He didn't, really. He was present in the house — very present when he was home — but the work itself was a sealed room. He wore a uniform. He left before I woke up. He came back after I was in bed on the late nights. On the early nights he'd sit at the kitchen table and read, and I was very careful not to disturb him, not because he was frightening but because he seemed to need that quiet so much.</p>
+    <div class="annotation" style="margin-top:auto;">Continued overleaf →</div>
+  </div>
+  <div class="mf">
+    <div class="folio">09</div>
+    <div class="rt">Invisible Press &nbsp;—&nbsp; Childhood on the Frontline</div>
+    <div class="folio">II</div>
+  </div>
+</div>
+
+<!-- ══ PAGE 11: LOSS — two-col ══ -->
+<div class="page-label">Page 11 — Loss (Two-col)</div>
+<div class="page">
+  <div class="mh">
+    <div class="doc-id">Subject 01 &nbsp;/&nbsp; Father<br>Chapter II &nbsp;—&nbsp; Loss</div>
+    <div class="stamp">Personal Record</div>
+  </div>
+  <div class="body-two">
+    <div class="col">
+      <div class="col-label">Subject 01 — Father</div>
+      <div class="q">Q — What did you understand about sacrifice as a child?</div>
+      <p class="a">I understood it as an abstraction before I understood it as a feeling. We said the word a lot. Sacrifice. Service. Duty. They were words with capital letters — words that explained why we moved, why certain conversations didn't happen. I believed in them completely. I still do, in a way.</p>
+      <p class="a">But what I didn't understand then — what I've only come to understand as an adult — is that the children sacrifice too. Not in the same way. Not in any way that earns recognition. But we give things up all the same.</p>
+      <div class="pull" style="font-size:15px;">"Nobody is going to punish you for knowing the difference."</div>
+      <div class="q">Q — What would you say to your childhood self?</div>
+      <p class="a">You don't have to be fine. Being adaptable is not the same as being okay. The friends you're leaving are real. What you feel when you leave them is real. You're allowed to say so.</p>
+    </div>
+    <div class="col-rule"></div>
+    <div class="col">
+      <div class="col-label">Subject 02 — Roommate</div>
+      <div class="q">Q — Loss is one of our keywords. What does it bring up for you?</div>
+      <p class="a">I think about my grandfather's hands. He had very particular hands — large, capable-looking, the hands of someone who had spent decades handling physical things. And in his last few years, before he died, those hands were just still. Resting in his lap. I kept looking at them and thinking: all that knowledge in those hands, and none of it passed to anyone.</p>
+      <p class="a">That's the loss I think about most. Not the loss of him, though that was real. The loss of everything he held privately. He died with it all locked up, and we'll never know what was in there. I find that very sad. And also very human.</p>
+      <div class="sd">— A long pause. She looks at the table. —</div>
+      <p class="a">There's a locked door in the middle of every military family. You grow up learning to walk around it. And then one day the person who held the key is gone, and you realise you never even asked what was behind it. And that you probably wouldn't have been told.</p>
+      <div class="annotation" style="margin-top:auto;text-align:right;transform:rotate(0.6deg);">Continued overleaf →</div>
+    </div>
+  </div>
+  <div class="mf">
+    <div class="folio">10</div>
+    <div class="rt">Invisible Press &nbsp;—&nbsp; Childhood on the Frontline</div>
+    <div class="folio">II</div>
+  </div>
+</div>
+
+<!-- ══ PAGE 12: LOSS — image page ══ -->
+<div class="page-label">Page 12 — Loss / Image</div>
+<div class="page">
+  <div class="mh">
+    <div class="doc-id">Subject 02 &nbsp;/&nbsp; Roommate<br>Chapter II &nbsp;—&nbsp; Loss</div>
+    <div class="stamp">Personal Record</div>
+  </div>
+  <div class="body-full">
+    <div class="image-full" style="height:280px;margin-bottom:24px;" data-label="Object: Family photograph / Base housing / Tracing paper overlay"></div>
+    <div class="annotation" style="transform:rotate(-0.8deg);margin-bottom:24px;">"She paused for a long time here.<br>Looking at something I couldn't see."</div>
+    <div class="q">Q — Did you ever speak to your grandfather about it directly?</div>
+    <p class="a">Once. I was about sixteen. We were sitting on his porch — this was after he'd retired, he was in his mid-seventies — and I asked him what the hardest part had been. Not of the work itself. The hardest part of the whole shape of the life.</p>
+    <p class="a">He was quiet for a long time. Long enough that I thought he wasn't going to answer. Then he said: "Being away when it mattered." That was it. I didn't ask which moments he meant. I think part of me didn't want to know. Part of me already knew.</p>
+    <div class="pull">"Being away when it mattered."</div>
+    <p class="a">I've thought about that sentence a lot since then. It does so much work in so few words. It contains years of specific moments that will never be described to me — birthdays, school plays, late nights when his children were scared — all of it compressed into six words and then put away again.</p>
+  </div>
+  <div class="mf">
+    <div class="folio">11</div>
+    <div class="rt">Invisible Press &nbsp;—&nbsp; Childhood on the Frontline</div>
+    <div class="folio">II</div>
+  </div>
+</div>
+
+<!-- ══ PAGE 13: LOSS — single col continued ══ -->
+<div class="page-label">Page 13 — Loss Continued</div>
+<div class="page">
+  <div class="mh">
+    <div class="doc-id">Subject 02 &nbsp;/&nbsp; Roommate<br>Chapter II &nbsp;—&nbsp; Loss</div>
+    <div class="stamp">Personal Record</div>
+  </div>
+  <div class="body-full">
+    <div class="q">Q — What did his absence feel like through your mother's stories?</div>
+    <p class="a">It felt like weather. Something that shaped the whole landscape of her childhood without ever being directly addressed. My mother talks about growing up as happy — and I believe her. But when I ask specific questions, the shape of her memories is always: and then he came home, or: he was away that year, or: we didn't tell him until he got back. The absence structures the whole story even when it isn't the subject of the story.</p>
+    <p class="a">He is the weather in every memory — the condition under which everything else happened.</p>
+    <div class="q">Q — How has this shaped you personally?</div>
+    <p class="a">It made me hyperaware of emotional labour — the invisible work of managing other people's feelings, of being the person who holds the atmosphere of a room together without anyone acknowledging they're doing it. That was my mother's role in her family. It became mine in mine. I notice when people are doing it now. I notice, even more, when they're not being given credit for it.</p>
+    <p class="a">It also made me interested in silence as information. What people don't say tells you as much as what they do say — sometimes more. I became a careful listener because I grew up in a house where the most important things were never spoken. You learned to read the spaces between words.</p>
+    <div class="pull">"What people don't say tells you as much as what they do say. Sometimes more."</div>
+    <div class="q">Q — What do you wish had been different?</div>
+    <p class="a">I wish my grandfather had found a way to tell his story while he was still alive. Not for me — I was too young to have asked the right questions anyway. But for himself. I think there's something that stays unprocessed when you spend decades not speaking about the central experience of your life. It costs something. I'm not sure what exactly — I didn't know him well enough to know what he carried. But I felt the weight of it, even secondhand.</p>
+    <div class="annotation" style="margin-top:auto;">Continued overleaf →</div>
+  </div>
+  <div class="mf">
+    <div class="folio">12</div>
+    <div class="rt">Invisible Press &nbsp;—&nbsp; Childhood on the Frontline</div>
+    <div class="folio">II</div>
+  </div>
+</div>
+
+<!-- ══ PAGE 14: CHAPTER III OPENER — IDENTITY ══ -->
+<div class="page-label">Page 14 — Chapter III Opener: Identity</div>
+<div class="page dark">
+  <div class="mh">
+    <div class="doc-id">Chapter III &nbsp;—&nbsp; Identity<br>Interview: Subject 02</div>
+    <div class="stamp">File: Open</div>
+  </div>
+  <div class="id-grid">
+    <div class="id-cell main">
+      <h3>Iden-<br>tity</h3>
+      <div class="main-pull">Who are you when<br>you are never<br>from anywhere?</div>
+    </div>
+    <div class="id-cell">
+      <div class="cell-label">Subject 02</div>
+      <div class="cell-name">Roommate</div>
+    </div>
+    <div class="id-cell">
+      <div class="cell-label">Context</div>
+      <div class="cell-name">Grandfather<br>Production Side</div>
+    </div>
+  </div>
+  <div class="mf">
+    <div class="folio">13</div>
+    <div class="rt">Invisible Press &nbsp;—&nbsp; Childhood on the Frontline</div>
+    <div class="folio">III</div>
+  </div>
+</div>
+
+<!-- ══ PAGE 15: IDENTITY — single col ══ -->
+<div class="page-label">Page 15 — Identity Interview</div>
+<div class="page">
+  <div class="mh">
+    <div class="doc-id">Subject 02 &nbsp;/&nbsp; Roommate<br>Chapter III &nbsp;—&nbsp; Identity</div>
+    <div class="stamp">Personal Record</div>
+  </div>
+  <div class="body-full">
+    <div class="section-tag">Chapter III &nbsp;/&nbsp; Identity &nbsp;/&nbsp; Subject 02</div>
+    <div class="q">Q — Who were you in all of that? How did you understand yourself?</div>
+    <p class="a">I was whoever the new school needed me to be, at first. You develop a kind of social flexibility — a talent for mirroring — that becomes second nature. You walk into a new classroom and read it in the first ten minutes: who's in charge, who the teacher actually listens to, which seat is safe. You adapt. You survive. You become very good at the first week of anything.</p>
+    <p class="a">But underneath that performance there was a self I couldn't quite locate. I didn't belong to any place strongly enough for the place to belong to me. I wasn't from anywhere. When people asked — and they always asked — I'd say "my dad's in the military" and that was supposed to explain everything, and in a way it did. It explained where I was. It didn't explain who I was.</p>
+    <div class="sd">— She smiles. It doesn't quite reach her eyes. —</div>
+    <div class="pull">"It explained where I was. It didn't explain who I was."</div>
+    <div class="q">Q — Did you ever feel resentment?</div>
+    <p class="a">Yes. Though I didn't call it that at the time. I called it boredom, or restlessness. I'd get angry at nothing in particular — at the texture of a new town, at the way people assumed things about me because of the uniform my grandfather once wore. There's a particular kind of loneliness in being read as a type before anyone has met you as a person.</p>
+    <p class="a">I think I also felt, sometimes, that the scale of what he was doing made my feelings small. Which is probably true in some objective sense. But children don't live in objective senses. They live in the very particular, very urgent truth of their own experience.</p>
+    <div class="annotation" style="margin-top:auto;">Continued overleaf →</div>
+  </div>
+  <div class="mf">
+    <div class="folio">14</div>
+    <div class="rt">Invisible Press &nbsp;—&nbsp; Childhood on the Frontline</div>
+    <div class="folio">III</div>
+  </div>
+</div>
+
+<!-- ══ PAGE 16: IDENTITY — two-col ══ -->
+<div class="page-label">Page 16 — Identity (Two-col)</div>
+<div class="page">
+  <div class="mh">
+    <div class="doc-id">Subject 02 &nbsp;/&nbsp; Roommate<br>Chapter III &nbsp;—&nbsp; Identity</div>
+    <div class="stamp">Personal Record</div>
+  </div>
+  <div class="body-two">
+    <div class="col">
+      <div class="col-label">Subject 02 — Roommate</div>
+      <div class="portrait-tracing" style="height:200px;margin-bottom:18px;" data-label="Subject 02 / Spring 2025"></div>
+      <div class="annotation" style="transform:rotate(-1deg);margin-bottom:16px;">"She folded her hands.<br>Outside, a door closed somewhere<br>in the building."</div>
+      <div class="q">Q — What do you want people who read this to take away?</div>
+      <p class="a">That the military is not only the people in uniform. It is an ecosystem of people who don't wear one but who live inside the same gravity. The children, the spouses, the grandchildren two generations later still feeling the shape of something that ended before they were born.</p>
+    </div>
+    <div class="col-rule"></div>
+    <div class="col">
+      <div class="col-label">Continued</div>
+      <p class="a">Those people are invisible in the official record. They don't appear in histories. They don't get parades or monuments. And most of them wouldn't ask for recognition — they wouldn't know how to frame such a request.</p>
+      <p class="a">But they deserve, at minimum, to be seen. To have their experience acknowledged as real and as significant, even if it looked quiet from the outside. Especially because it looked quiet from the outside.</p>
+      <div class="pull" style="font-size:15px;">"We were here too. It mattered to us too, in our own quieter way."</div>
+      <div class="q">Q — How do you carry it now?</div>
+      <p class="a">I carry it the way I think a lot of people from this background do — quietly, and often without realising I'm doing it. It's there in the way I pay attention to absences. In the way I notice when someone is managing me. In the way I hold people at a certain distance that I've never entirely been able to close, even when I wanted to.</p>
+      <p class="a">But I carry it with some tenderness now too. I understand more about why things were the way they were. And understanding, even if it doesn't resolve anything, makes it lighter.</p>
+      <div class="annotation" style="margin-top:auto;text-align:right;transform:rotate(0.6deg);">Continued overleaf →</div>
+    </div>
+  </div>
+  <div class="mf">
+    <div class="folio">15</div>
+    <div class="rt">Invisible Press &nbsp;—&nbsp; Childhood on the Frontline</div>
+    <div class="folio">III</div>
+  </div>
+</div>
+
+<!-- ══ PAGE 17: IDENTITY — single col closing ══ -->
+<div class="page-label">Page 17 — Identity Closing</div>
+<div class="page">
+  <div class="mh">
+    <div class="doc-id">Subject 02 &nbsp;/&nbsp; Roommate<br>Chapter III &nbsp;—&nbsp; Identity / Closing</div>
+    <div class="stamp">Personal Record</div>
+  </div>
+  <div class="body-full">
+    <div class="q">Q — What do you wish people understood, who didn't grow up this way?</div>
+    <p class="a">That it made me genuinely resilient — I'm not asking for sympathy and I don't want this to be read purely as damage. I can read a room quickly, I make friends faster than most people I know, I'm comfortable in uncertainty. Those things came directly from this background and they've served me well.</p>
+    <p class="a">But resilience is not the same as fine. You can be both capable and quietly wounded. The capability is real; so is the wound. They're not contradictions. They're the two sides of the same particular childhood.</p>
+    <p class="a">What I'm asking for — and I think what a lot of people from this background are asking for, even if they've never said it out loud — is acknowledgement. Not medals and not apologies. Just someone saying: you did something hard, and it wasn't invisible, even if it looked that way. The children in those base camps were doing something quiet and sustained and costly, and it deserves to be named as such.</p>
+    <div class="pull">"Resilience is not the same as fine."</div>
+    <div class="q">Q — Is there anything you'd like to add before we close?</div>
+    <p class="a">Just that love was always present. In both of our families — in my father's and in my grandfather's — love was never the thing that was absent. What was absent was time, and presence, and ordinary continuity. And those things matter enormously. But they're not the same as love. I think it's important to say that. It's important to hold both things at once: that we were loved, and that something was missing. Both are true. Both deserve to be said.</p>
+    <div class="sd">— End of interview, Subject 02. Recording stopped at 4:12pm. —</div>
+    <div class="sep">— — —</div>
+    <div class="annotation" style="margin-top:auto;">End of Chapter III &nbsp;/&nbsp; Emotional Labour follows</div>
+  </div>
+  <div class="mf">
+    <div class="folio">16</div>
+    <div class="rt">Invisible Press &nbsp;—&nbsp; Childhood on the Frontline</div>
+    <div class="folio">III</div>
+  </div>
+</div>
+
+<!-- ══ PAGE 18: CHAPTER IV OPENER — EMOTIONAL LABOUR ══ -->
+<div class="page-label">Page 18 — Chapter IV Opener</div>
+<div class="page chapter-opener">
+  <div class="mh">
+    <div class="doc-id">Chapter IV &nbsp;—&nbsp; Emotional Labour<br>Interview: Subjects 01 + 02</div>
+    <div class="stamp">For Internal Use</div>
+  </div>
+  <div class="chapter-hero" style="background:var(--aged);">
+    <div class="portrait-ghost" style="background:radial-gradient(ellipse 50% 65% at 40% 45%, rgba(26,23,20,0.18) 0%, transparent 70%), linear-gradient(to bottom, var(--aged) 0%, rgba(232,224,206,0.15) 50%, var(--aged) 100%);"></div>
+    <div class="stamp-overlay" style="border-color:var(--red);color:var(--red);transform:rotate(-2deg);">Invisible Work</div>
+    <div class="chapter-text-block">
+      <div class="chapter-number">Chapter IV &nbsp;/&nbsp; 04</div>
+      <h3>Emo-<br>tional<br>Labour</h3>
+      <div class="chapter-pull">The invisible work of keeping a family intact while someone else does work that can't be discussed at the dinner table.</div>
+    </div>
+  </div>
+  <div class="chapter-footer-zone">
+    <div class="chapter-footer-inner">
+      <span style="font-family:'Courier Prime',monospace;font-size:9px;letter-spacing:0.3em;color:var(--faded);text-transform:uppercase;">17</span>
+      <span style="font-family:'Special Elite',cursive;font-size:9px;letter-spacing:0.15em;color:var(--faded);text-transform:uppercase;">Invisible Press &nbsp;—&nbsp; Childhood on the Frontline</span>
+      <span style="font-family:'Courier Prime',monospace;font-size:9px;letter-spacing:0.3em;color:var(--faded);text-transform:uppercase;">IV</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PAGE 19: EMOTIONAL LABOUR — two-col ══ -->
+<div class="page-label">Page 19 — Emotional Labour (Two-col)</div>
+<div class="page">
+  <div class="mh">
+    <div class="doc-id">Subjects 01 + 02 &nbsp;/&nbsp; Combined<br>Chapter IV &nbsp;—&nbsp; Emotional Labour</div>
+    <div class="stamp">Personal Record</div>
+  </div>
+  <div class="body-two">
+    <div class="col">
+      <div class="col-label">Subject 01 — Father</div>
+      <div class="q">Q — Who held things together when your father was away?</div>
+      <p class="a">My mother, entirely. She was the one who managed the logistics — the moves, the schools, the doctors. She was the one who explained to us why we were leaving again, who found the right tone for it each time so that it didn't land too heavily. She made it sound like an adventure, mostly. I believed her, mostly.</p>
+      <p class="a">But I also watched her, in the evenings after we were supposed to be asleep, sitting at the kitchen table with a cup of tea that had gone cold, and I knew — even at eight, even at ten — that the adventure story was for our benefit, not hers. She had her own relationship to all of this that was entirely separate from the one she performed for us.</p>
+      <div class="pull" style="font-size:15px;">"The adventure story was for our benefit, not hers."</div>
+      <div class="q">Q — Did she ever talk about it?</div>
+      <p class="a">Not directly. Not to us. She talked to other military wives — there was a whole network of them, a kind of parallel world that operated alongside the official one. They understood things about each other's lives that required no explanation. I think that network kept her sane, in the way that very specific solidarity keeps people sane.</p>
+    </div>
+    <div class="col-rule"></div>
+    <div class="col">
+      <div class="col-label">Subject 02 — Roommate</div>
+      <div class="q">Q — How did emotional labour show up in your family?</div>
+      <p class="a">In the careful management of what my grandfather was and wasn't told when he came home. My grandmother had a very particular skill — I've heard my mother describe it — of gauging what he could absorb on any given evening and calibrating accordingly. Good news first. Difficult news later, or perhaps not at all. She was reading him constantly, and adjusting constantly, and nobody ever acknowledged that this was happening.</p>
+      <p class="a">It's an enormous skill. It's also an enormous burden. And it was entirely invisible — not just to my grandfather, but to everyone, including my grandmother herself, I think. It wasn't a strategy. It was just what you did. It was the shape of the marriage.</p>
+      <div class="sd">— She pauses. Looks at her hands. —</div>
+      <p class="a">I think about that a lot. The way certain kinds of work become invisible precisely because they're done so well, so continuously, so seamlessly, that they stop looking like work at all. They start looking like the natural temperament of the person doing them. And then the person doing them starts to believe that too. And that's when it becomes genuinely costly.</p>
+      <div class="annotation" style="margin-top:auto;text-align:right;transform:rotate(0.6deg);">Continued overleaf →</div>
+    </div>
+  </div>
+  <div class="mf">
+    <div class="folio">18</div>
+    <div class="rt">Invisible Press &nbsp;—&nbsp; Childhood on the Frontline</div>
+    <div class="folio">IV</div>
+  </div>
+</div>
+
+<!-- ══ PAGE 20: REFLECTIVE — CLOSING ══ -->
+<div class="page-label">Page 20 — Reflective Closing</div>
+<div class="page">
+  <div class="mh">
+    <div class="doc-id">Closing Reflections &nbsp;/&nbsp; Both Subjects<br>Chapter IV &nbsp;—&nbsp; Emotional Labour</div>
+    <div class="stamp">Personal Record</div>
+  </div>
+  <div class="body-full">
+    <div class="section-tag">Closing &nbsp;/&nbsp; Both Subjects &nbsp;/&nbsp; Reflective</div>
+    <div class="q">Q — If this project could do one thing, what would you want it to do?</div>
+    <p class="a"><em style="font-family:'Courier Prime',monospace;font-size:8px;letter-spacing:0.2em;opacity:0.5;">Subject 01 —</em></p>
+    <p class="a">I'd want it to give permission. Permission to grieve ordinary things. To say: this was hard, and I felt it, and that doesn't mean I didn't love my family or wasn't proud of what they did. It just means I was a child, and children need continuity, and I didn't always have it, and that was a real loss even if nobody named it that way at the time.</p>
+    <p class="a"><em style="font-family:'Courier Prime',monospace;font-size:8px;letter-spacing:0.2em;opacity:0.5;">Subject 02 —</em></p>
+    <p class="a">I'd want it to make the invisible visible. The people who don't wear the uniform. The people who hold everything together in the background. The children who adapt over and over and over and never get credit for how hard that is, because from the outside it just looks like fine. I want someone to look at those people and say: I see what you're doing. I see that it costs something. You don't have to do it invisibly anymore.</p>
+    <div class="pull">"You don't have to do it invisibly anymore."</div>
+    <div class="sep">— — —</div>
+    <div style="font-family:'Courier Prime',monospace;font-size:8px;letter-spacing:0.35em;color:rgba(26,23,20,0.3);text-transform:uppercase;line-height:2.4;margin-top:auto;border-top:1px solid var(--rule);padding-top:18px;">
+      Invisible Press &nbsp;&nbsp;—&nbsp;&nbsp; Childhood on the Frontline<br>
+      Interviews conducted Spring 2025 &nbsp;&nbsp;/&nbsp;&nbsp; Spriha Reddy<br>
+      Core 2 Typography &nbsp;&nbsp;/&nbsp;&nbsp; Project 01 &nbsp;&nbsp;/&nbsp;&nbsp; Printed Interview<br>
+      All personal accounts reproduced with consent of subjects.
+    </div>
+  </div>
+  <div class="mf">
+    <div class="folio">19</div>
+    <div class="rt">Invisible Press &nbsp;—&nbsp; Childhood on the Frontline</div>
+    <div class="folio">IV</div>
+  </div>
+</div>
+
+</body>
+</html>
